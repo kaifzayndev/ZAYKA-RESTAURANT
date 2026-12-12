@@ -102,7 +102,6 @@ restaurant management/
 │   ├── seed.js
 │   └── server.js
 ├── .gitignore
-├── package.json                    # Root scripts (npm run server / npm run client)
 └── README.md
 ```
 
@@ -131,18 +130,21 @@ cd ..
 
 ### 3. Seed Menu & Tables (Optional)
 ```bash
+cd server
 npm run seed
 ```
 
 ### 4. Run the Application
-Run the backend and frontend from the project root folder:
+Run the backend and frontend in separate terminals:
 
 ```bash
 # Terminal 1 — Start Express + MongoDB Atlas server (http://localhost:5000)
-npm run server
+cd server
+npm start
 
 # Terminal 2 — Start AngularJS client (http://localhost:3000)
-npm run client
+cd client
+npm start
 ```
 
 ### 5. Access URLs
