@@ -79,6 +79,7 @@ restaurant management/
 │   ├── index.html
 │   ├── package.json
 │   └── package-lock.json
+├── screenshots/                    # Login, User & Admin UI screenshots
 ├── server/                         # Express + Node.js + MongoDB Atlas Backend
 │   ├── config/
 │   │   └── db.js
