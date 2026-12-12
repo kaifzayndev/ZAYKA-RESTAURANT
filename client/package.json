@@ -1,0 +1,16 @@
+{
+  "name": "zafran-noor-client",
+  "version": "1.0.0",
+  "description": "AngularJS 1.8 frontend for Zafran & Noor (Mughlai & Levantine Restaurant)",
+  "private": true,
+  "scripts": {
+    "start": "http-server -p 3000 -c-1"
+  },
+  "dependencies": {
+    "angular": "^1.8.3",
+    "angular-route": "^1.8.3"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

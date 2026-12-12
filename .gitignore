@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables (keep MongoDB Atlas credentials private)
+.env
+server/.env
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,110 @@
+<section class="login-split">
+  <!-- Left Editorial Showcase -->
+  <div class="login-showcase">
+    <div>
+      <div class="brand-title" style="color: #fcfaf6;">ZAFRÁN ZAYKA</div>
+      <div class="brand-sub" style="color: #c59b49;">Mughlai &amp; Levantine Dastarkhwan · Est. 2026</div>
+      <div style="margin-top: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.98rem; font-weight: 700; letter-spacing: 0.08em; color: #fcfaf6; text-transform: uppercase;">
+        PARK CIRCUS, NEAR QUEST MALL, KOLKATA
+      </div>
+    </div>
+
+    <div class="arch-frame">
+      <div class="arch-kicker">Mughal Heritage · Middle Eastern Hospitality</div>
+      <h1 class="showcase-title" style="margin-bottom: 0;">Where Saffron Meets the Crescent.</h1>
+    </div>
+
+    <div class="showcase-meta">
+      <div>
+        <strong style="color: #fcfaf6; display: block;">Hours</strong>
+        Tue – Sun · 11:00 AM – 12:00 PM ·
+        <span class="serif" style="font-style: italic; color: #c59b49; font-size: 0.95rem;">Mon Closed</span>
+      </div>
+      <div>
+        <strong style="color: #fcfaf6; display: block;">Zones</strong>
+        Diwan Courtyard · Majlis · Shahi Terrace
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Login / Portal Card -->
+  <div class="login-panel">
+    <div class="login-card">
+      <div class="arch-kicker" style="color: var(--terracotta); margin-bottom: 6px;">
+        Welcome · خوش آمدید · أهلاً وسهلاً
+      </div>
+      <h2 style="font-size: 2rem; margin-bottom: 18px;">
+        {{mode === 'login' ? 'Sign In to Portal' : 'Create Account'}}
+      </h2>
+
+      <!-- User / Admin Starting Selector -->
+      <div class="portal-switch">
+        <button
+          type="button"
+          class="portal-btn"
+          ng-class="{active: portalRole === 'user'}"
+          ng-click="setPortalRole('user')"
+        >
+          User
+        </button>
+        <button
+          type="button"
+          class="portal-btn"
+          ng-class="{active: portalRole === 'admin'}"
+          ng-click="setPortalRole('admin')"
+        >
+          Admin
+        </button>
+      </div>
+
+      <form ng-submit="submit()">
+        <div class="form-group" ng-if="mode === 'register'">
+          <label class="form-label">Full Name</label>
+          <input
+            type="text"
+            class="form-control"
+            ng-model="form.name"
+            placeholder="e.g. Amina Farooqui"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input
+            type="email"
+            class="form-control"
+            ng-model="form.email"
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            ng-model="form.password"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+
+        <p ng-if="errorMessage" style="color: var(--danger); font-size: 0.84rem; margin-bottom: 12px;">
+          {{errorMessage}}
+        </p>
+
+        <button type="submit" class="btn btn-primary btn-block" ng-disabled="loading">
+          {{loading ? 'Please wait...' : (mode === 'login' ? 'Enter ' + (portalRole === 'admin' ? 'Admin Portal' : 'User Portal') : 'Register as ' + (portalRole === 'admin' ? 'Admin' : 'User'))}}
+        </button>
+      </form>
+
+      <div style="text-align: center; margin-top: 16px;">
+        <button type="button" class="btn btn-ghost btn-sm" ng-click="toggleMode()">
+          {{mode === 'login' ? 'New here? Create an account' : 'Already have an account? Sign in'}}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,344 @@
+<div class="page-container">
+  <div class="hero-header">
+    <div>
+      <div class="hero-kicker">Guest Sanctuary · Mughlai &amp; Middle Eastern Dastarkhwan</div>
+      <h1 class="hero-title">Royal Tasting &amp; Table Reservations</h1>
+    </div>
+    <div class="muted">Signed in as <strong>{{user.name}}</strong></div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="tab-bar">
+    <button class="tab-pill" ng-class="{active: activeTab === 'menu'}" ng-click="activeTab = 'menu'">
+      Menu &amp; Order Food <span ng-if="cartCount() > 0">({{cartCount()}} in Cart)</span>
+    </button>
+    <button class="tab-pill" ng-class="{active: activeTab === 'reserve'}" ng-click="activeTab = 'reserve'">
+      Reserve a Table
+    </button>
+    <button class="tab-pill" ng-class="{active: activeTab === 'reservations'}" ng-click="activeTab = 'reservations'">
+      My Reservations ({{reservations.length}})
+    </button>
+    <button class="tab-pill" ng-class="{active: activeTab === 'orders'}" ng-click="activeTab = 'orders'">
+      My Orders ({{orders.length}})
+    </button>
+  </div>
+
+  <!-- TAB 1: MENU & ORDER TRAY -->
+  <div ng-if="activeTab === 'menu'" class="user-menu-layout">
+    <div>
+      <div class="form-row" style="margin-bottom: 18px;">
+        <input
+          type="text"
+          class="form-control"
+          ng-model="menuFilter.searchQuery"
+          placeholder="Search biryani, kebab, tagine, kahwa..."
+        />
+      </div>
+
+      <div class="tab-bar" style="margin-bottom: 18px;">
+        <button
+          class="tab-pill"
+          ng-repeat="cat in categories"
+          ng-class="{active: selectedCategory === cat}"
+          ng-click="filterCategory(cat)"
+        >
+          {{cat}}
+        </button>
+      </div>
+
+      <div class="menu-grid">
+        <div class="dish-card" ng-repeat="dish in filteredMenu()">
+          <div class="dish-img-wrap">
+            <img
+              class="dish-img"
+              ng-src="{{dish.imageUrl || 'images/biryani.jpg'}}"
+              alt="{{dish.name}}"
+            />
+          </div>
+
+          <div class="dish-body">
+            <div>
+              <div class="dish-category">{{dish.category}}</div>
+              <h3 class="dish-name">{{dish.name}}</h3>
+              <div class="dish-sub" ng-if="dish.subtitle">{{dish.subtitle}}</div>
+              <p class="dish-desc">{{dish.description}}</p>
+              <div style="margin-top: 10px;" ng-if="dish.dietary && dish.dietary.length">
+                <span class="tag" ng-repeat="t in dish.dietary">{{t}}</span>
+              </div>
+            </div>
+
+            <div class="dish-footer">
+              <span class="dish-price">₹{{dish.price}}</span>
+              <button class="btn btn-dark btn-sm" ng-click="addToCart(dish)">+ Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="muted" ng-if="filteredMenu().length === 0" style="margin-top: 20px;">
+        No dishes match your current filter.
+      </p>
+    </div>
+
+    <!-- Order Cart (Food-Only or Dine-In) -->
+    <aside class="card" style="position: sticky; top: 88px;">
+      <div class="hero-kicker">Your Cart ({{cartCount()}})</div>
+      <h3 style="font-size: 1.6rem; margin-bottom: 14px;">Order Food</h3>
+
+      <p class="muted" ng-if="cart.length === 0">
+        Add dishes from the menu to order for Delivery, Takeaway, or Dine-In — no table reservation required.
+      </p>
+
+      <div ng-if="cart.length > 0">
+        <div
+          ng-repeat="item in cart"
+          style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border);"
+        >
+          <div>
+            <div style="font-weight: 500; font-size: 0.9rem;">{{item.name}}</div>
+            <div class="muted">₹{{item.price}} × {{item.quantity}}</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <button class="btn btn-ghost btn-sm" ng-click="updateQty(item, -1)">−</button>
+            <span>{{item.quantity}}</span>
+            <button class="btn btn-ghost btn-sm" ng-click="updateQty(item, 1)">+</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <label class="form-label">Order Type</label>
+          <div class="order-type-pills">
+            <button
+              type="button"
+              class="order-type-btn"
+              ng-class="{active: orderForm.orderType === 'Delivery'}"
+              ng-click="orderForm.orderType = 'Delivery'"
+            >
+              Delivery
+            </button>
+            <button
+              type="button"
+              class="order-type-btn"
+              ng-class="{active: orderForm.orderType === 'Takeaway'}"
+              ng-click="orderForm.orderType = 'Takeaway'"
+            >
+              Takeaway
+            </button>
+            <button
+              type="button"
+              class="order-type-btn"
+              ng-class="{active: orderForm.orderType === 'Dine-In'}"
+              ng-click="orderForm.orderType = 'Dine-In'"
+            >
+              Dine-In
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mobile Number</label>
+          <div class="phone-input-group">
+            <span class="phone-prefix">+91</span>
+            <input
+              type="tel"
+              class="form-control"
+              ng-model="orderForm.phone"
+              placeholder="98765 43210"
+              maxlength="12"
+            />
+          </div>
+        </div>
+
+        <div class="form-group" ng-if="orderForm.orderType === 'Delivery'">
+          <label class="form-label">Delivery Address</label>
+          <input
+            type="text"
+            class="form-control"
+            ng-model="orderForm.deliveryAddress"
+            placeholder="Street, apartment, landmark..."
+          />
+        </div>
+
+        <div class="form-group" ng-if="orderForm.orderType === 'Dine-In'">
+          <label class="form-label">Table Number (Optional)</label>
+          <input type="text" class="form-control" ng-model="orderForm.tableNumber" placeholder="e.g. D-01" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Kitchen Notes</label>
+          <input type="text" class="form-control" ng-model="orderForm.notes" placeholder="Allergies, spice level..." />
+        </div>
+
+        <div style="display: flex; justify-content: space-between; font-size: 1.15rem; margin: 14px 0;">
+          <span>Total</span>
+          <strong class="serif" style="font-size: 1.4rem;">₹{{cartTotal()}}</strong>
+        </div>
+
+        <button class="btn btn-primary btn-block" ng-click="placeOrder()">Place {{orderForm.orderType}} Order</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- TAB 2: RESERVE A TABLE -->
+  <div ng-if="activeTab === 'reserve'" class="card" style="max-width: 720px;">
+    <div class="hero-kicker">Evening Seating</div>
+    <h2 style="font-size: 2rem; margin-bottom: 18px;">Reserve Your Table</h2>
+
+    <form ng-submit="bookTable()">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Guest Name</label>
+          <input type="text" class="form-control" ng-model="reservationForm.guestName" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mobile Number</label>
+          <div class="phone-input-group">
+            <span class="phone-prefix">+91</span>
+            <input
+              type="tel"
+              class="form-control"
+              ng-model="reservationForm.phone"
+              placeholder="98765 43210"
+              maxlength="12"
+              required
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" class="form-control" ng-model="reservationForm.date" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Time Slot</label>
+          <select class="form-control" ng-model="reservationForm.timeSlot" ng-options="t for t in timeSlots"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Party Size</label>
+          <input type="number" min="1" max="20" class="form-control" ng-model="reservationForm.partySize" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Dining Zone</label>
+        <select
+          class="form-control"
+          ng-model="reservationForm.zone"
+          ng-options="z for z in zones"
+          ng-change="onZoneChange()"
+        ></select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Choose Your Table</label>
+        <div class="floor-grid" style="grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));">
+          <button
+            type="button"
+            class="table-tile"
+            ng-repeat="t in tablesInSelectedZone()"
+            ng-click="selectTable(t)"
+            ng-disabled="t.status !== 'available'"
+            style="text-align: left; cursor: pointer;"
+            ng-style="{
+              'border-color': reservationForm.tableNumber === t.number ? 'var(--terracotta)' : 'var(--border)',
+              'background': reservationForm.tableNumber === t.number ? 'rgba(184, 82, 51, 0.08)' : 'var(--bg-alabaster)',
+              'opacity': t.status === 'available' ? '1' : '0.55',
+              'cursor': t.status === 'available' ? 'pointer' : 'not-allowed'
+            }"
+          >
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <strong class="serif" style="font-size: 1.25rem;">{{t.number}}</strong>
+              <span class="status-badge status-{{t.status}}">{{t.status}}</span>
+            </div>
+            <div class="muted" style="margin-top: 4px;">{{t.capacity}} Seats</div>
+          </button>
+        </div>
+        <p class="muted" ng-if="tablesInSelectedZone().length === 0" style="margin-top: 8px;">
+          No tables configured in this zone.
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Special Requests</label>
+        <textarea
+          rows="3"
+          class="form-control"
+          ng-model="reservationForm.specialRequests"
+          placeholder="Dietary notes, family gathering, Majlis seating..."
+        ></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Request Reservation</button>
+    </form>
+  </div>
+
+  <!-- TAB 3: MY RESERVATIONS -->
+  <div ng-if="activeTab === 'reservations'" class="card">
+    <h3 style="font-size: 1.6rem; margin-bottom: 14px;">My Reservations</h3>
+    <p class="muted" ng-if="reservations.length === 0">No reservations yet.</p>
+    <div class="data-table-wrap" ng-if="reservations.length > 0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date &amp; Time</th>
+            <th>Zone</th>
+            <th>Guests</th>
+            <th>Table</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="r in reservations">
+            <td>{{r.date | date:'dd MMM yyyy'}} · {{r.timeSlot}}</td>
+            <td>{{r.zone}}</td>
+            <td>{{r.partySize}}</td>
+            <td>{{r.tableNumber || 'Assigned at arrival'}}</td>
+            <td><span class="status-badge status-{{r.status}}">{{r.status}}</span></td>
+            <td>
+              <button
+                class="btn btn-danger btn-sm"
+                ng-if="r.status === 'pending' || r.status === 'confirmed'"
+                ng-click="cancelReservation(r._id)"
+              >
+                Cancel
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 4: MY ORDERS -->
+  <div ng-if="activeTab === 'orders'" class="card">
+    <h3 style="font-size: 1.6rem; margin-bottom: 14px;">My Orders</h3>
+    <p class="muted" ng-if="orders.length === 0">No orders placed yet.</p>
+    <div class="data-table-wrap" ng-if="orders.length > 0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Items</th>
+            <th>Type / Note</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="o in orders">
+            <td class="muted">{{o.createdAt | date:'dd MMM yyyy, hh:mm a'}}</td>
+            <td>
+              <span ng-repeat="it in o.items">{{it.quantity}}× {{it.name}}{{$last ? '' : ', '}}</span>
+            </td>
+            <td>{{o.orderType || o.tableNumber}}</td>
+            <td>₹{{o.totalAmount}}</td>
+            <td><span class="status-badge status-{{o.status}}">{{o.status}}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

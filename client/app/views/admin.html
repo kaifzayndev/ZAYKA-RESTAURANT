@@ -1,0 +1,400 @@
+<div class="page-container">
+  <div class="hero-header">
+    <div>
+      <h1 class="hero-title">Zafrán Zayka — Admin Control</h1>
+    </div>
+  </div>
+
+  <!-- Clickable KPI Navigation Cards -->
+  <div class="kpi-grid">
+    <button
+      type="button"
+      class="kpi-card"
+      ng-class="{active: activeTab === 'reservations'}"
+      ng-click="activeTab = 'reservations'"
+    >
+      <div class="kpi-head">
+        <div class="kpi-label">Reservations</div>
+        <span class="kpi-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+        </span>
+      </div>
+      <div class="kpi-value">{{visibleReservations().length}}</div>
+      <div class="kpi-sub">{{pendingReservationsCount()}} pending</div>
+    </button>
+
+    <button
+      type="button"
+      class="kpi-card"
+      ng-class="{active: activeTab === 'orders'}"
+      ng-click="activeTab = 'orders'"
+    >
+      <div class="kpi-head">
+        <div class="kpi-label">Kitchen Orders</div>
+        <span class="kpi-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17h18" />
+            <path d="M5 17a7 7 0 0 1 14 0" />
+            <path d="M12 7V5" />
+            <line x1="2" y1="20" x2="22" y2="20" />
+          </svg>
+        </span>
+      </div>
+      <div class="kpi-value">₹{{totalRevenue()}}</div>
+      <div class="kpi-sub">{{visibleOrders().length}} active orders</div>
+    </button>
+
+    <button
+      type="button"
+      class="kpi-card"
+      ng-class="{active: activeTab === 'tables'}"
+      ng-click="activeTab = 'tables'"
+    >
+      <div class="kpi-head">
+        <div class="kpi-label">Floor &amp; Tables</div>
+        <span class="kpi-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+        </span>
+      </div>
+      <div class="kpi-value">{{availableTablesCount()}} / {{tables.length}}</div>
+      <div class="kpi-sub">Available now</div>
+    </button>
+
+    <button
+      type="button"
+      class="kpi-card"
+      ng-class="{active: activeTab === 'menu'}"
+      ng-click="activeTab = 'menu'"
+    >
+      <div class="kpi-head">
+        <div class="kpi-label">Menu</div>
+        <span class="kpi-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            <line x1="9" y1="8" x2="16" y2="8" />
+            <line x1="9" y1="12" x2="14" y2="12" />
+          </svg>
+        </span>
+      </div>
+      <div class="kpi-value">{{menuItems.length}}</div>
+      <div class="kpi-sub">Manage dishes</div>
+    </button>
+
+    <button
+      type="button"
+      class="kpi-card"
+      ng-class="{active: activeTab === 'guests'}"
+      ng-click="activeTab = 'guests'"
+    >
+      <div class="kpi-head">
+        <div class="kpi-label">Users</div>
+        <span class="kpi-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </span>
+      </div>
+      <div class="kpi-value">{{users.length}}</div>
+      <div class="kpi-sub">Registered guests</div>
+    </button>
+  </div>
+
+  <!-- TAB: RESERVATIONS -->
+  <div class="card" ng-if="activeTab === 'reservations'">
+    <h3 style="font-size: 1.6rem; margin-bottom: 14px;">All Reservations</h3>
+    <p class="muted" ng-if="visibleReservations().length === 0">No active reservations.</p>
+    <div class="data-table-wrap" ng-if="visibleReservations().length > 0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Guest</th>
+            <th>Date &amp; Time</th>
+            <th>Party</th>
+            <th>Zone</th>
+            <th>Chosen Table</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="r in visibleReservations()">
+            <td>
+              <strong>{{r.guestName}}</strong>
+              <div class="muted">{{r.guestEmail}}</div>
+              <div class="muted" ng-if="r.phone">{{r.phone}}</div>
+            </td>
+            <td>{{r.date | date:'dd MMM yyyy'}} · {{r.timeSlot}}</td>
+            <td>{{r.partySize}}</td>
+            <td>{{r.zone}}</td>
+            <td><strong>{{r.tableNumber || '—'}}</strong></td>
+            <td><span class="status-badge status-{{r.status}}">{{r.status}}</span></td>
+            <td>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button class="btn btn-dark btn-sm" ng-click="updateReservationStatus(r, 'confirmed')">Confirm</button>
+                <button class="btn btn-ghost btn-sm" ng-click="updateReservationStatus(r, 'seated')">Seat</button>
+                <button class="btn btn-ghost btn-sm" ng-click="updateReservationStatus(r, 'completed')">Done</button>
+                <button class="btn btn-danger btn-sm" ng-click="removeReservation(r._id)">Delete</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB: MENU MANAGEMENT -->
+  <div ng-if="activeTab === 'menu'" style="display: grid; gap: 24px;">
+    <div class="card">
+      <h3 style="font-size: 1.5rem; margin-bottom: 14px;">Add New Dish</h3>
+      <form ng-submit="addDish()">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Dish Name</label>
+            <input type="text" class="form-control" ng-model="newDish.name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Urdu / Arabic Subtitle</label>
+            <input type="text" class="form-control" ng-model="newDish.subtitle" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-control" ng-model="newDish.category" ng-options="c for c in categories"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price (₹)</label>
+            <input type="number" min="1" class="form-control" ng-model="newDish.price" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <input type="text" class="form-control" ng-model="newDish.description" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Image Path / URL</label>
+            <input type="text" class="form-control" ng-model="newDish.imageUrl" placeholder="images/biryani.jpg" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Add to Menu</button>
+      </form>
+    </div>
+
+    <!-- Edit Dish Card (shown when Edit is clicked) -->
+    <div class="card" ng-if="editingDish" style="border-color: var(--terracotta);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-size: 1.5rem;">Edit Dish — {{editingDish.name}}</h3>
+        <button type="button" class="btn btn-ghost btn-sm" ng-click="cancelEditDish()">Cancel</button>
+      </div>
+      <form ng-submit="saveEditDish()">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Dish Name</label>
+            <input type="text" class="form-control" ng-model="editingDish.name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Urdu / Arabic Subtitle</label>
+            <input type="text" class="form-control" ng-model="editingDish.subtitle" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-control" ng-model="editingDish.category" ng-options="c for c in categories"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price (₹)</label>
+            <input type="number" min="1" class="form-control" ng-model="editingDish.price" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <input type="text" class="form-control" ng-model="editingDish.description" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Image Path / URL</label>
+            <input type="text" class="form-control" ng-model="editingDish.imageUrl" placeholder="images/biryani.jpg" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Availability</label>
+            <select
+              class="form-control"
+              ng-model="editingDish.available"
+              ng-options="opt.val as opt.label for opt in [{val: true, label: 'Available'}, {val: false, label: 'Hidden / Unavailable'}]"
+            ></select>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <button type="button" class="btn btn-ghost" ng-click="cancelEditDish()">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size: 1.5rem; margin-bottom: 14px;">Current Menu</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dish</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Availability</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="d in menuItems">
+              <td>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <img
+                    ng-src="{{d.imageUrl || 'images/biryani.jpg'}}"
+                    alt="{{d.name}}"
+                    style="width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0;"
+                  />
+                  <div>
+                    <strong>{{d.name}}</strong>
+                    <div class="muted">{{d.subtitle}}</div>
+                  </div>
+                </div>
+              </td>
+              <td>{{d.category}}</td>
+              <td>₹{{d.price}}</td>
+              <td>
+                <span class="status-badge" ng-class="d.available ? 'status-available' : 'status-cancelled'">
+                  {{d.available ? 'Available' : 'Hidden'}}
+                </span>
+              </td>
+              <td>
+                <div style="display: flex; gap: 6px;">
+                  <button class="btn btn-ghost btn-sm" ng-click="startEditDish(d)">Edit</button>
+                  <button class="btn btn-danger btn-sm" ng-click="removeDish(d._id)">Delete</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: FLOOR & TABLES -->
+  <div ng-if="activeTab === 'tables'" style="display: grid; gap: 24px;">
+    <div class="card">
+      <h3 style="font-size: 1.5rem; margin-bottom: 14px;">Add Table</h3>
+      <form ng-submit="addTable()" class="form-row" style="align-items: end;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label">Table Code</label>
+          <input type="text" class="form-control" ng-model="newTable.number" placeholder="e.g. P-04" required />
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label">Zone</label>
+          <select class="form-control" ng-model="newTable.zone" ng-options="z for z in zones"></select>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label">Seats</label>
+          <input type="number" min="1" max="16" class="form-control" ng-model="newTable.capacity" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Add Table</button>
+      </form>
+    </div>
+
+    <div class="floor-grid">
+      <div class="table-tile" ng-repeat="t in tables">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <strong class="serif" style="font-size: 1.4rem;">{{t.number}}</strong>
+          <span class="status-badge status-{{t.status}}">{{t.status}}</span>
+        </div>
+        <div class="muted">{{t.zone}} · {{t.capacity}} Seats</div>
+        <div style="display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap;">
+          <button class="btn btn-ghost btn-sm" ng-click="setTableStatus(t, 'available')">Free</button>
+          <button class="btn btn-ghost btn-sm" ng-click="setTableStatus(t, 'reserved')">Reserve</button>
+          <button class="btn btn-ghost btn-sm" ng-click="setTableStatus(t, 'occupied')">Occupy</button>
+          <button class="btn btn-danger btn-sm" ng-click="removeTable(t._id)">×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: KITCHEN ORDERS -->
+  <div class="card" ng-if="activeTab === 'orders'">
+    <h3 style="font-size: 1.6rem; margin-bottom: 14px;">Kitchen Orders</h3>
+    <p class="muted" ng-if="visibleOrders().length === 0">No active orders.</p>
+    <div class="data-table-wrap" ng-if="visibleOrders().length > 0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Guest</th>
+            <th>Date</th>
+            <th>Items</th>
+            <th>Type / Address</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Update</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="o in visibleOrders()">
+            <td>
+              <strong>{{o.customerName}}</strong>
+              <div class="muted" ng-if="o.phone">{{o.phone}}</div>
+            </td>
+            <td class="muted">{{o.createdAt | date:'dd MMM yyyy, hh:mm a'}}</td>
+            <td><span ng-repeat="it in o.items">{{it.quantity}}× {{it.name}}{{$last ? '' : ', '}}</span></td>
+            <td>
+              {{o.orderType || 'Order'}}
+              <div class="muted" ng-if="o.deliveryAddress">{{o.deliveryAddress}}</div>
+              <div class="muted" ng-if="!o.deliveryAddress && o.tableNumber">{{o.tableNumber}}</div>
+            </td>
+            <td>₹{{o.totalAmount}}</td>
+            <td><span class="status-badge status-{{o.status}}">{{o.status}}</span></td>
+            <td>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button class="btn btn-ghost btn-sm" ng-click="setOrderStatus(o, 'preparing')">Preparing</button>
+                <button class="btn btn-ghost btn-sm" ng-click="setOrderStatus(o, 'delivered')">Delivered</button>
+                <button class="btn btn-dark btn-sm" ng-click="setOrderStatus(o, 'done')">Done</button>
+                <button class="btn btn-danger btn-sm" ng-click="removeOrder(o._id)">Delete</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB: REGISTERED USERS -->
+  <div class="card" ng-if="activeTab === 'guests'">
+    <h3 style="font-size: 1.6rem; margin-bottom: 14px;">Registered Users</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="u in users">
+            <td><strong>{{u.name}}</strong></td>
+            <td>{{u.email}}</td>
+            <td><span class="role-pill" ng-class="{'role-admin': u.role === 'admin'}">{{u.role}}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

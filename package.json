@@ -1,0 +1,11 @@
+{
+  "name": "zafran-zayka-restaurant",
+  "version": "1.0.0",
+  "description": "Zafran Zayka - Mughlai & Levantine Restaurant Management (AngularJS + Express + MongoDB Atlas)",
+  "private": true,
+  "scripts": {
+    "server": "npm --prefix server start",
+    "client": "npm --prefix client start",
+    "seed": "npm --prefix server run seed"
+  }
+}

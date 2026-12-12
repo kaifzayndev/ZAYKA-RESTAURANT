@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="zafranSolApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAFRÁN ZAYKA — Mughlai &amp; Middle Eastern Kitchen</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/app.css" />
+
+  <!-- AngularJS 1.8.3 (from client/node_modules) -->
+  <script src="node_modules/angular/angular.min.js"></script>
+  <script src="node_modules/angular-route/angular-route.min.js"></script>
+</head>
+<body ng-controller="MainCtrl">
+  <!-- Minimal Top Navigation -->
+  <header class="topbar" ng-if="currentUser">
+    <div class="topbar-inner">
+      <a href="" class="brand-mark" ng-click="goHome($event)" title="Reload &amp; return to start">
+        <span class="brand-arch"></span>
+        <div>
+          <span class="brand-title">ZAFRÁN ZAYKA</span>
+          <span class="brand-sub">Dastarkhwan · Mughlai &amp; Levantine</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <a ng-if="currentUser.role === 'admin'" href="#!/admin" class="nav-link">Admin Console</a>
+
+        <!-- Account Logo Dropdown -->
+        <div class="account-menu-wrap">
+          <button type="button" class="account-avatar-btn" ng-click="toggleAccountMenu($event)" title="Account">
+            <span class="account-monogram">{{getInitials(currentUser.name)}}</span>
+            <span>Account</span>
+          </button>
+
+          <div class="account-dropdown" ng-if="accountMenuOpen" ng-click="$event.stopPropagation()">
+            <div class="account-dropdown-header">
+              <div style="font-weight: 600; font-size: 0.92rem;">{{currentUser.name}}</div>
+              <div class="muted" style="font-size: 0.78rem; margin-bottom: 6px;">{{currentUser.email}}</div>
+              <span class="role-pill" ng-class="{'role-admin': currentUser.role === 'admin'}">
+                {{currentUser.role === 'admin' ? 'Admin' : 'User'}}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              class="account-dropdown-item"
+              style="color: var(--danger); font-weight: 500;"
+              ng-click="logout()"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MongoDB Atlas Status Banner -->
+  <div class="db-banner" ng-if="dbChecked && !dbConnected">
+    <span>
+      <strong>MongoDB Atlas not connected yet:</strong> Add your Atlas connection string to
+      <code>server/.env</code> and run <code>npm run seed</code> inside <code>server/</code>.
+    </span>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" ng-if="toast.message" ng-class="'toast-' + toast.type">
+    <span>{{toast.message}}</span>
+  </div>
+
+  <!-- Route View -->
+  <main class="app-shell">
+    <div ng-view></div>
+  </main>
+
+  <!-- AngularJS Application Scripts -->
+  <script src="app/app.module.js"></script>
+  <script src="app/services/api.service.js"></script>
+  <script src="app/controllers/main.controller.js"></script>
+  <script src="app/controllers/login.controller.js"></script>
+  <script src="app/controllers/user.controller.js"></script>
+  <script src="app/controllers/admin.controller.js"></script>
+</body>
+</html>
