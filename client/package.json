@@ -4,7 +4,8 @@
   "description": "AngularJS 1.8 frontend for Zafran & Noor (Mughlai & Levantine Restaurant)",
   "private": true,
   "scripts": {
-    "start": "http-server -p 3000 -c-1"
+    "start": "http-server -p 3000 -c-1",
+    "client": "http-server -p 3000 -c-1"
   },
   "dependencies": {
     "angular": "^1.8.3",

@@ -140,11 +140,11 @@ Run the backend and frontend in separate terminals:
 ```bash
 # Terminal 1 — Start Express + MongoDB Atlas server (http://localhost:5000)
 cd server
-npm start
+npm run server
 
 # Terminal 2 — Start AngularJS client (http://localhost:3000)
 cd client
-npm start
+npm run client
 ```
 
 ### 5. Access URLs
