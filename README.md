@@ -21,6 +21,14 @@ A minimalistic, real-time **Indian–Middle Eastern (Mughlai & Levantine)** rest
 
 ## Tech Stack
 
+![AngularJS](https://img.shields.io/badge/AngularJS-1.8.3-E23237?style=for-the-badge&logo=angularjs&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB Atlas](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-Auth-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+
 - **Frontend (`client/`):** AngularJS `1.8.3` (`ngRoute`), HTML5, Custom Editorial CSS3 (`Cormorant Garamond` & `Plus Jakarta Sans`), `http-server`
 - **Backend (`server/`):** Node.js, Express.js `4.x`, JSON Web Tokens (`jsonwebtoken`), `bcryptjs`, `cors`, `dotenv`
 - **Database:** MongoDB Atlas (Cloud) with Mongoose ODM `8.x`
