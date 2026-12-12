@@ -1,4 +1,4 @@
-# ZAFRÁN ZAYKA — Mughlai & Middle Eastern Royal Kitchen
+# ZAFRÁN ZAYKA — Royal Restaurant
 
 A minimalistic, real-time **Indian–Middle Eastern (Mughlai & Levantine)** restaurant management, food ordering, and table reservation web application built with **AngularJS**, **Express.js**, **Node.js**, and **MongoDB Atlas**.
 
