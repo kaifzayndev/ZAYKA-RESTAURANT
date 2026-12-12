@@ -140,3 +140,39 @@ npm run client
 ### 5. Access URLs
 - **Frontend (AngularJS):** `http://localhost:3000`
 - **Backend API & Health Check:** `http://localhost:5000/api/health`
+
+---
+
+## Screenshots
+
+### Starting Login & Role Portal
+![Login & Registration Portal](screenshots/01-login-portal.jpg)
+
+---
+
+### User Section
+
+#### Menu & Order Food Cart
+![User Menu & Order Food Cart](screenshots/02-user-menu-cart.jpg)
+
+#### Reserve a Table
+![User Reserve a Table](screenshots/03-user-reserve-table.jpg)
+
+#### My Orders History
+![User My Orders](screenshots/04-user-my-orders.png)
+
+---
+
+### Admin Section
+
+#### All Reservations
+![Admin Reservations](screenshots/05-admin-reservations.png)
+
+#### Kitchen Orders
+![Admin Kitchen Orders](screenshots/06-admin-kitchen-orders.png)
+
+#### Floor & Tables
+![Admin Floor & Tables](screenshots/07-admin-floor-tables.png)
+
+#### Menu Management
+![Admin Menu Management](screenshots/08-admin-menu-management.png)
