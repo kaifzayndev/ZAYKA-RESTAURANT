@@ -103,6 +103,7 @@ restaurant management/
 │   ├── seed.js
 │   └── server.js
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
@@ -187,3 +188,9 @@ npm run client
 
 #### Menu Management
 ![Admin Menu Management](screenshots/08-admin-menu-management.png)
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
